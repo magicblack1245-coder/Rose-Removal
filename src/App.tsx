@@ -92,7 +92,7 @@ function SiteLink({ href, children, className = '', onClick }: { href: string; c
 }
 
 function Logo({ compact = false }: { compact?: boolean }) {
-  return <img className={compact ? 'brand-logo brand-logo--compact' : 'brand-logo'} src="/rose-removal-logo.svg" alt="Rose Removal" />;
+  return <img className={compact ? 'brand-logo brand-logo--compact' : 'brand-logo'} src="https://cdn.builder.io/api/v1/image/assets%2F310454300a8b4346a8cf99b686eb1233%2F80081f4aa8504f97b1586a7db30b0c00?format=webp&width=800&height=1200" alt="Rose Removal" />;
 }
 
 function Loader() {
@@ -183,7 +183,7 @@ function QuoteBanner() {
 }
 
 function ServicesPreview() {
-  return <section className="section section--cream"><div className="container"><SectionHeading eyebrow="What we remove" title="Removal services that make life easier." body="From one oversized couch to a full property cleanout, Rose Removal helps you take back your space." /><div className="services-grid">{serviceItems.map((item, index) => { const Icon = item.icon; return <article className="service-card" key={item.slug}><div className="service-card__image"><img src={item.image} alt={item.title} loading="lazy" /><span className="service-card__number">0{index + 1}</span></div><div className="service-card__content"><div className="service-card__icon"><Icon size={20} /></div><h3>{item.title}</h3><p>{item.text}</p><SiteLink href="/services" className="text-link">Learn more <ArrowRight size={16} /></SiteLink></div></article>; })}</div><div className="section-action"><Button href="/services" variant="dark">Explore all services</Button></div></div></section>;
+  return <><section className="section section--cream"><div className="container"><SectionHeading eyebrow="What we remove" title="Removal services that make life easier." body="From one oversized couch to a full property cleanout, Rose Removal helps you take back your space." /><div className="services-grid">{serviceItems.slice(0, 3).map((item, index) => { const Icon = item.icon; return <article className="service-card" key={item.slug}><div className="service-card__image"><img src={item.image} alt={item.title} loading="lazy" /><span className="service-card__number">0{index + 1}</span></div><div className="service-card__content"><div className="service-card__icon"><Icon size={20} /></div><h3>{item.title}</h3><p>{item.text}</p><SiteLink href="/services" className="text-link">Learn more <ArrowRight size={16} /></SiteLink></div></article>; })}</div></div></section><section className="service-directory"><div className="container"><div className="service-directory__heading"><span>Our services</span><h2>services</h2><p>From one oversized couch to a full property cleanout, Rose Removal helps you take back your space.</p></div><div className="service-directory__list">{serviceItems.map((item, index) => <article className="service-directory__row" key={item.slug}><span className="service-directory__number">0{index + 1}</span><div><h3>{item.title}</h3><p>{item.text}</p></div><SiteLink href={item.slug === 'free-quotes' ? '/contact' : '/services'} className="service-directory__link">Learn more <ArrowUpRight size={14} /></SiteLink></article>)}</div><div className="section-action"><Button href="/services" variant="dark">Explore all services</Button></div></div></section></>;
 }
 
 function BeforeAfter() {
