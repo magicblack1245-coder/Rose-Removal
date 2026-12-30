@@ -92,7 +92,7 @@ function SiteLink({ href, children, className = '', onClick }: { href: string; c
 }
 
 function Logo({ compact = false }: { compact?: boolean }) {
-  return <img className={compact ? 'brand-logo brand-logo--compact' : 'brand-logo'} src="/rose-removal-logo.svg" alt="Rose Removal" />;
+  return <img className={compact ? 'brand-logo brand-logo--compact' : 'brand-logo'} src="/rose-removal-logo.webp" alt="Rose Removal" />;
 }
 
 function Loader() {
